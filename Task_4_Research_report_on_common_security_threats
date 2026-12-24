@@ -1,0 +1,87 @@
+# Research Report: Common Network Security Threats
+
+## Objective
+This report examines three common network security threats — Denial of Service (DoS) attacks, Man-in-the-Middle (MITM) attacks, and spoofing — explaining how each works, its impact, real-world examples, and mitigation strategies.
+
+---
+
+## 1. Denial of Service (DoS) Attacks
+
+### How It Works
+A DoS attack aims to make a system, service, or network unavailable to its intended users, typically by overwhelming it with traffic or exploiting a resource exhaustion flaw. A **Distributed Denial of Service (DDoS)** attack does the same thing using many compromised machines (a botnet) at once, making it harder to block by simply filtering one source IP.
+
+Common techniques include:
+- **Volumetric attacks**: flooding bandwidth with junk traffic (e.g. UDP floods, DNS amplification).
+- **Protocol attacks**: exploiting weaknesses in network protocols (e.g. SYN floods, which exhaust a server's connection table by never completing the TCP handshake).
+- **Application-layer attacks**: exhausting server resources with seemingly legitimate but expensive requests (e.g. repeated HTTP GET requests to a slow database query).
+
+### Impact
+- Service outages, lost revenue, and reputational damage for the targeted organization.
+- Can be used as a smokescreen for a separate attack (e.g. data exfiltration) while security teams are distracted responding to the outage.
+- Infrastructure providers and ISPs can also suffer collateral impact if the attack saturates shared network links.
+
+### Real-World Example
+In 2016, the **Mirai botnet** — composed of compromised IoT devices with weak default credentials — launched massive DDoS attacks against DNS provider Dyn, disrupting access to major sites including Twitter, Netflix, and Reddit for several hours. It demonstrated how large numbers of poorly secured consumer devices can be weaponized at scale.
+
+### Mitigation
+- **Rate limiting and traffic filtering** at the network edge.
+- **Content Delivery Networks (CDNs) and DDoS scrubbing services** (e.g. Cloudflare, AWS Shield) to absorb and filter volumetric attacks before they reach origin servers.
+- **SYN cookies** to mitigate SYN flood attacks without exhausting server memory.
+- **Redundant infrastructure** and autoscaling to absorb legitimate traffic spikes and reduce single points of failure.
+- Securing IoT and other internet-facing devices to prevent them from being recruited into botnets.
+
+---
+
+## 2. Man-in-the-Middle (MITM) Attacks
+
+### How It Works
+In a MITM attack, an adversary secretly intercepts, and potentially alters, communication between two parties who believe they are communicating directly with each other. Common techniques include:
+- **ARP spoofing**: sending forged ARP replies on a local network so traffic between a victim and the gateway is routed through the attacker's machine.
+- **Rogue Wi-Fi access points**: setting up a fake wireless network with a legitimate-sounding name to lure victims into connecting through the attacker.
+- **DNS spoofing**: redirecting a victim's DNS queries to a malicious server, so they resolve legitimate domain names to attacker-controlled IP addresses.
+- **SSL stripping**: downgrading a victim's HTTPS connection to unencrypted HTTP so traffic can be read in plain text.
+
+### Impact
+- Theft of credentials, session tokens, and sensitive data transmitted over the intercepted connection.
+- Session hijacking, allowing the attacker to impersonate the victim on a service.
+- Injection of malicious content (e.g. malware) into otherwise legitimate traffic.
+
+### Real-World Example
+Public Wi-Fi networks at airports and cafes have repeatedly been used as the basis for MITM attacks, where attackers set up rogue access points mimicking the venue's legitimate network (a technique sometimes called an "evil twin" attack) to capture login credentials from unsuspecting users who connect automatically.
+
+### Mitigation
+- **Use HTTPS/TLS everywhere**, and enable **HSTS** to prevent protocol downgrade attacks.
+- **Avoid sensitive transactions on untrusted/public Wi-Fi**, or use a trusted VPN when doing so.
+- **Use static ARP entries or dynamic ARP inspection** on critical network segments to reduce ARP spoofing risk.
+- **DNSSEC** to cryptographically validate DNS responses and prevent spoofing.
+- **Certificate pinning** in applications to detect unexpected certificate changes that may indicate interception.
+
+---
+
+## 3. Spoofing
+
+### How It Works
+Spoofing is the act of disguising a communication as coming from a trusted source. It takes several forms:
+- **IP spoofing**: forging the source IP address of packets, often used to bypass IP-based access controls or to make DoS attack traffic harder to trace.
+- **Email spoofing**: forging the "From" address of an email to impersonate a trusted sender, commonly used in phishing.
+- **MAC spoofing**: changing a network interface's MAC address to impersonate another device, sometimes used to bypass MAC-based access controls.
+- **Caller ID / SMS spoofing**: forging the displayed sender for phone calls or text messages.
+
+### Impact
+- Enables phishing and social engineering attacks to appear more convincing and trustworthy.
+- Allows attackers to bypass simple access controls based on identifying information (IP, MAC) that isn't cryptographically verified.
+- Can be used to redirect blame for malicious traffic onto an innocent third party.
+
+### Real-World Example
+Email spoofing remains a core component of **Business Email Compromise (BEC)** scams, where attackers forge messages appearing to come from a company executive, instructing finance staff to make wire transfers. The FBI has repeatedly identified BEC as one of the costliest categories of cybercrime, with losses in the billions of dollars across reported cases.
+
+### Mitigation
+- **SPF, DKIM, and DMARC** to authenticate the legitimate sending servers for a domain and reject or flag spoofed email.
+- **Ingress/egress filtering** on routers to drop packets with implausible source IP addresses (e.g. BCP 38).
+- **Port security / 802.1X** on switches to restrict which MAC addresses are permitted on a given port.
+- **User awareness training** so staff verify unusual requests (e.g. wire transfers) through a separate communication channel.
+
+---
+
+## Conclusion
+DoS, MITM, and spoofing attacks each exploit a different layer of trust: availability, confidentiality of the communication channel, and identity, respectively. No single control eliminates all three; a layered defense — combining encryption, authentication protocols, network segmentation, monitoring, and user awareness — is required to meaningfully reduce the risk each of these threats poses to an organization's network.
