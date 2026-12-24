@@ -1,0 +1,71 @@
+# Research Report: Social Engineering Attacks
+
+## Objective
+This report researches common social engineering attack types — phishing, pretexting, and baiting — covering how they work, case studies of their impact on organizations, and recommendations for prevention.
+
+---
+
+## What Is Social Engineering?
+Social engineering is the use of psychological manipulation to trick people into divulging confidential information, granting access, or performing actions that compromise security. Rather than exploiting a technical flaw, it exploits human trust, urgency, fear, curiosity, or authority. It is consistently cited as one of the most common initial access methods in real-world breaches, because it is often easier to manipulate a person than to break strong technical controls.
+
+---
+
+## 1. Phishing
+
+### How It Works
+Phishing involves sending fraudulent messages, typically email, that appear to come from a trusted source, in order to trick recipients into revealing credentials, clicking a malicious link, or opening a malicious attachment. Variants include:
+- **Spear phishing**: targeted at a specific individual or organization, using personal details to appear convincing.
+- **Whaling**: phishing aimed at senior executives.
+- **Smishing / Vishing**: phishing conducted via SMS text message or phone call instead of email.
+
+### Case Study
+In 2016, an attacker used a spear-phishing email disguised as a Google security alert to compromise the Gmail account of a senior campaign official during the U.S. presidential election. The email led to a fake login page that harvested his credentials, resulting in the exposure of a large volume of internal emails. The incident is widely cited as a textbook example of how a single convincing phishing email can have outsized real-world consequences.
+
+### Impact on Organizations
+- Credential theft leading to unauthorized account or network access.
+- Malware or ransomware delivery through malicious attachments or links.
+- Financial loss, regulatory exposure, and reputational damage following a breach.
+
+---
+
+## 2. Pretexting
+
+### How It Works
+Pretexting involves an attacker fabricating a false scenario (a "pretext") to convince a target to divulge information or perform an action they otherwise wouldn't. The attacker often impersonates a trusted role — IT support, a vendor, a new employee, an auditor, or law enforcement — and builds a plausible story to justify their request.
+
+### Case Study
+In 2020, a group of attackers successfully used phone-based social engineering (vishing) to impersonate Twitter IT support staff, convincing employees to provide credentials or access through an internal support tool. This allowed the attackers to take over high-profile verified accounts, including those of major public figures and companies, which were then used to promote a cryptocurrency scam. The incident showed how a well-constructed pretext over the phone can bypass even an organization with substantial technical security controls.
+
+### Impact on Organizations
+- Unauthorized access granted by employees who genuinely believed they were helping a legitimate party.
+- Compromise of high-value or privileged accounts.
+- Erosion of customer trust once such incidents become public.
+
+---
+
+## 3. Baiting
+
+### How It Works
+Baiting lures a victim with the promise of something enticing — a free download, a prize, or a found item — in order to get them to take an action that compromises security. A classic example is leaving a USB drive labeled something intriguing (e.g. "Payroll 2026" or "Confidential") in a public area of a target organization, relying on a curious employee to plug it into a company computer, where it silently installs malware.
+
+### Case Study
+Security researchers have repeatedly demonstrated, in controlled studies, that a significant proportion of unlabeled or suggestively labeled USB drives dropped in parking lots or lobbies are picked up and plugged into a computer by employees — frequently within minutes of being dropped. Real-world incidents using the same technique have been used by both criminal groups and in at least one documented case tied to state-linked espionage operations to gain an initial foothold inside a target network.
+
+### Impact on Organizations
+- Malware introduced directly inside the network perimeter, bypassing external defenses such as firewalls and email filtering.
+- Can serve as the initial foothold for a larger intrusion, including ransomware deployment or data exfiltration.
+
+---
+
+## Prevention Recommendations
+
+- **Security awareness training**: regular, realistic training (including simulated phishing campaigns) so staff recognize common tactics and know how to report suspicious contact.
+- **Verification procedures**: require out-of-band verification (e.g. a callback to a known number) for any unusual or high-risk request, especially ones involving money transfers or credential/access changes.
+- **Technical controls**: email filtering and anti-phishing tools, multi-factor authentication (so a stolen password alone isn't enough), and disabling autorun on removable media.
+- **Least privilege**: limit what any single compromised account or workstation can access, reducing the blast radius of a successful social engineering attack.
+- **Clear reporting culture**: make it easy and blame-free for employees to report a suspected social engineering attempt, so incidents are caught early rather than hidden out of embarrassment.
+
+---
+
+## Conclusion
+Phishing, pretexting, and baiting all exploit human psychology rather than a software vulnerability, which means technical controls alone cannot fully prevent them. The most resilient organizations combine strong technical defenses (MFA, email filtering, least privilege) with ongoing, realistic employee training and a culture where reporting a suspicious contact is encouraged rather than punished.
