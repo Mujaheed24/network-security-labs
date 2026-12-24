@@ -1,0 +1,47 @@
+# Research Report: The Importance of Patch Management
+
+## Objective
+This report explains what patch management is, why it matters for cybersecurity, the consequences of neglecting it, and best practices for running an effective patch management program.
+
+---
+
+## What Is Patch Management?
+Patch management is the process of identifying, acquiring, testing, and deploying updates ("patches") to software, operating systems, and firmware. Patches typically fall into a few categories:
+- **Security patches**: fix vulnerabilities that could be exploited by an attacker.
+- **Bug fixes**: resolve functional defects not necessarily tied to security.
+- **Feature updates**: add new functionality.
+
+From a security standpoint, the most time-sensitive category is security patches, because the gap between a vulnerability becoming publicly known and it being actively exploited is often very short.
+
+---
+
+## Why Patch Management Matters
+Unpatched software is one of the most consistently exploited weaknesses in real-world breaches. Attackers do not need to discover a new vulnerability themselves when a known, unpatched one is still exposed on a target's systems — it's often far easier to scan the internet for systems running an outdated, vulnerable version of a service than to develop a novel exploit. The labs performed earlier in this repository illustrate this directly: the test environment ran Apache 2.2.8 and PHP 5.2.4, both long past end-of-life, and the Nmap scan identified multiple other outdated services, several carrying known public exploits or built-in backdoors.
+
+Timely patching closes this window of opportunity. The longer a known vulnerability remains unpatched, the longer an organization's systems remain an easy target for both opportunistic and targeted attackers.
+
+---
+
+## Consequences of Failing to Patch
+
+- **Direct exploitation**: attackers actively scan for and exploit known vulnerabilities in outdated software; this is one of the most common initial access vectors in reported breaches.
+- **Large-scale incidents**: the 2017 WannaCry ransomware outbreak spread globally by exploiting a Windows SMB vulnerability (EternalBlue) for which Microsoft had already released a patch months earlier. Organizations that had not applied the patch were hit hard, including parts of the UK's National Health Service, which had to cancel appointments and divert emergency patients.
+- **Regulatory and financial consequences**: a 2017 breach at a major US credit reporting agency, which exposed sensitive data on roughly 147 million people, was traced to a known vulnerability in a web application framework for which a patch had been available for months before the breach occurred. The resulting settlement cost the company hundreds of millions of dollars.
+- **Operational disruption**: beyond the direct breach, incident response, system rebuilding, and reputational recovery after a successful exploit of an unpatched system often costs far more time and money than routine patching would have.
+
+---
+
+## Best Practices for Effective Patch Management
+
+1. **Maintain an accurate asset inventory.** You cannot patch what you don't know you have; track all hardware, operating systems, and software versions in use.
+2. **Prioritize by risk**, not just by patch release date. Use vulnerability severity scoring (e.g. CVSS) combined with whether a vulnerability is being actively exploited in the wild to decide what to patch first.
+3. **Establish a regular patching cadence** (e.g. monthly for routine updates) alongside an accelerated, emergency process for critical vulnerabilities that are already being exploited.
+4. **Test before broad deployment.** Apply patches to a staging environment or a small pilot group first to catch compatibility issues before rolling out organization-wide.
+5. **Automate where possible.** Use patch management tools (e.g. WSUS, Ansible, or commercial endpoint management platforms) to reduce manual effort and human error, and to track which systems remain unpatched.
+6. **Track and report compliance.** Maintain visibility into patch status across the environment so unpatched or overdue systems are identified quickly rather than discovered during an incident.
+7. **Plan for end-of-life software.** When a vendor stops releasing patches for a product (as with the outdated Apache/PHP versions seen in this repository's labs), plan a migration or replacement before support ends, since no amount of process can patch a vulnerability the vendor will never fix.
+
+---
+
+## Conclusion
+Patch management is one of the most fundamental, cost-effective controls in cybersecurity, yet it remains a frequent root cause of major breaches because it is deceptively easy to neglect amid competing priorities. A disciplined, risk-prioritized, and partly automated patch management process substantially reduces an organization's exposure to known, preventable vulnerabilities.
